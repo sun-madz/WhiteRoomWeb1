@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FAQ & Contact | White Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+<main>
+<section class="hero small" style="--img:url('img/pencil.jpg')"><div class="wrap">
+  <h1><span class="outline">Start your</span><br>project</h1>
+  <p class="lead">Tell us your idea. We'll help you make it real.</p>
+</div></section>
+<section class="s-paper"><div class="wrap split" style="align-items:start">
+  <div>
+    <h2>FAQ</h2>
+    <details open><summary>What does White Room do?</summary><p>Live events and AV production, videography and photography, and marketing and advertising.</p></details>
+    <details><summary>Where are you based?</summary><p>Kuala Lumpur, Malaysia.</p></details>
+    <details><summary>Do you work with small brands and solo artists?</summary><p>Yes. Whether you're a company or one person with an idea, we're here to help you grow.</p></details>
+    <details><summary>How much does it cost?</summary><p>Each department page lists starting prices. The final quote depends on your project.</p></details>
+    <details><summary>How far ahead should I book?</summary><p>Draft answer: 2 to 4 weeks for shoots, 6 weeks or more for events.</p></details>
+    <details><summary>What is Club Radar?</summary><p>Our own platform for discovering events and nightlife. Visit clubradar.net.</p></details>
+  </div>
+  <div>
+    <h2>Contact us</h2>
+    <form id="form">
+      <input name="name" placeholder="Your name" aria-label="Your name" required>
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
+      <select name="dept" aria-label="Department"><option>Live Events &amp; AV Production</option><option>Videography &amp; Photography</option><option>Marketing &amp; Advertising</option><option>Not sure yet</option></select>
+      <textarea name="msg" rows="5" placeholder="Tell us about your idea" aria-label="Your message" required></textarea>
+      <button class="btn" type="submit">Let's get in touch</button>
+    </form>
+    <p class="note">Or reach us directly:<br><a href="mailto:paint.whiteroom@gmail.com">paint.whiteroom@gmail.com</a><br><a href="tel:+60196100470">+60 19-610 0470</a><br><a href="https://instagram.com/paint.whiteroom" target="_blank" rel="noopener">@paint.whiteroom</a></p>
+  </div>
+</div></section>
+<script>
+// Opens the visitor's email app with the message filled in (no server needed)
+document.getElementById("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = new FormData(e.target);
+  var body = f.get("msg") + "\n\nFrom: " + f.get("name") + " (" + f.get("email") + ")";
+  location.href = "mailto:paint.whiteroom@gmail.com?subject=" +
+    encodeURIComponent("New project: " + f.get("dept")) + "&body=" + encodeURIComponent(body);
+});
+</script>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
